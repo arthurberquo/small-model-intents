@@ -3,8 +3,15 @@
 Fine-tune a 135 million parameter model on a laptop to recognize what a bank customer wants,
 then check whether that was worth it against a much simpler method.
 
+Training works: accuracy goes from 19% to 85% in about 90 seconds. It was not worth it here.
+Embeddings with logistic regression reach 90% and answer about 20 times faster.
+
 <!-- benchmark:start -->
-_Not measured yet. Train first, then run `uv run python -m evaluation.benchmark`._
+| Model | Accuracy | 95% interval | Time per question |
+|---|---|---|---|
+| Base model, 135M | 19.3% | 16% to 23% | 61 ms |
+| Fine-tuned with LoRA | 85.1% | 82% to 88% | 62 ms |
+| Embeddings + logistic regression | 90.1% | 88% to 92% | 3 ms |
 <!-- benchmark:end -->
 
 ## How it works
