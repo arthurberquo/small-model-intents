@@ -17,7 +17,9 @@ def mask_prompt(input_ids: list[int], prompt_length: int) -> list[int]:
       `prompt_length` is negative or not smaller than len(input_ids)
     - do not change the input list
     """
-    raise NotImplementedError("mask_prompt, in src/small_model/lora.py")
+    if not 0 <= prompt_length < len(input_ids):
+        raise ValueError("the prompt must leave at least one token to learn")
+    return [IGNORED] * prompt_length + input_ids[prompt_length:]
 
 
 def merged_weight(
@@ -29,4 +31,4 @@ def merged_weight(
     and `lora_b` (out, rank). The layer then acts as W + (alpha / rank) * B A. Return that
     matrix without changing `weight`.
     """
-    raise NotImplementedError("merged_weight, in src/small_model/lora.py")
+    return weight + (alpha / rank) * (lora_b @ lora_a)
