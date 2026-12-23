@@ -1,0 +1,7 @@
+data/train.csv and data/test.csv are the Banking77 dataset by PolyAI
+(https://github.com/PolyAI-LDN/task-specific-datasets, commit
+57ec275d8078af65b7731c2a98be812d844a6d6b), licensed under CC BY 4.0. The license text is in
+data/LICENSE-banking77.txt. The files are unmodified.
+
+Casanueva et al., "Efficient Intent Detection with Dual Sentence Encoders", 2020,
+https://arxiv.org/abs/2003.04807
