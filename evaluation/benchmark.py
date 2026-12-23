@@ -41,7 +41,7 @@ def simple_classifier(training: list[Example], test: list[Example]) -> dict:
     def vectors(examples: list[Example]) -> np.ndarray:
         return np.array(list(embedder.embed([e.text for e in examples])))
 
-    model = LogisticRegression(C=10, max_iter=1000)
+    model = LogisticRegression(alpha=0.1, max_iter=1000)
     model.fit(vectors(training), [e.intent for e in training])
     predicted = model.predict(vectors(test))
     latencies = []
